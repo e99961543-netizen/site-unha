@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Nails | Unhas em gel e cuidado com carinho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf4f1; --surface:#ffffff; --ink:#2b1218; --muted:#7a5a60;
+  --wine:#5c1a33; --rose:#b3806a; --line:#e8d3cc; --on-wine:#fbf4f1;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1d0d13; --surface:#2a131b; --ink:#f6e8e4; --muted:#c9a8a6; --wine:#e3b3a0; --rose:#d49a84; --line:#4a2630; --on-wine:#2b1218; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1d0d13; --surface:#2a131b; --ink:#f6e8e4; --muted:#c9a8a6; --wine:#e3b3a0; --rose:#d49a84; --line:#4a2630; --on-wine:#2b1218; color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost",system-ui,sans-serif;font-weight:300;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:600;color:var(--wine);text-decoration:none}
+nav a{margin-left:24px;text-decoration:none;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--wine)}
+
+.hero{padding:72px 0 88px;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);color:var(--wine);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--rose)}
+.hero p{max-width:34ch;color:var(--muted);margin:24px 0 32px;font-size:1.1rem}
+.btn{display:inline-block;background:var(--wine);color:var(--on-wine);padding:15px 32px;border-radius:999px;text-decoration:none;font-weight:400;font-size:1rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--wine);border:1px solid var(--wine);margin-left:10px}
+
+.arch{aspect-ratio:3/4;max-width:340px;justify-self:center;width:100%;border-radius:999px 999px 24px 24px;
+  background:radial-gradient(circle at 30% 20%,#e9c3b5 0,transparent 45%),linear-gradient(160deg,#7a2444,#3d0f22 70%);
+  position:relative;display:flex;align-items:flex-end;justify-content:center;padding:32px;overflow:hidden}
+.arch::before{content:"";position:absolute;inset:14px;border:1px solid rgba(233,195,181,.55);border-radius:999px 999px 14px 14px}
+.arch span{position:relative;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.5rem;color:#f3d9cf;text-align:center;line-height:1.25}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(2rem,4vw,3rem);color:var(--wine);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 40px;max-width:46ch}
+
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:34px 32px}
+.card h3{font-size:1.8rem;color:var(--wine);margin-bottom:22px}
+.item{display:flex;align-items:baseline;gap:10px;padding:12px 0}
+.item+.item{border-top:1px dashed var(--line)}
+.item .name{flex:1}
+.item small{display:block;color:var(--muted);font-size:.85rem;line-height:1.4;margin-top:2px}
+.price{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;color:var(--wine);white-space:nowrap}
+.price sup{font-family:"Jost",sans-serif;font-size:.7rem;font-weight:400;color:var(--muted);margin-right:3px;vertical-align:.7em}
+.note{margin-top:28px;color:var(--muted);font-size:.9rem}
+
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.care h3{font-size:1.5rem;color:var(--wine);margin-bottom:8px}
+.care p{margin:0;color:var(--muted)}
+
+.cta{text-align:center}
+.cta h2{max-width:16ch;margin:0 auto 16px!important}
+.cta .sub{margin:0 auto 32px}
+footer{padding:36px 0 48px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  nav{display:none}
+  .hero{grid-template-columns:1fr;padding:32px 0 56px;gap:40px}
+  .menu,.care{grid-template-columns:1fr}
+  .btn.ghost{margin:12px 0 0}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#inicio">Studio Nails</a>
+    <nav><a href="#valores">Valores</a><a href="#cuidados">Cuidados</a><a href="#agendar">Agendar</a></nav>
+  </header>
+
+  <div class="hero" id="inicio">
+    <div>
+      <h1>Unhas lindas, <em>cuidado de verdade</em></h1>
+      <p>Alongamento e esmaltação em gel com acabamento delicado, feitos com calma e carinho.</p>
+      <a class="btn" href="https://wa.me/5541998264782?text=Oi!%20Quero%20agendar%20um%20horário" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+      <a class="btn ghost" href="#valores">Ver valores</a>
+    </div>
+    <div class="arch" aria-hidden="true"><span>Cuidar de você também é um ato de amor</span></div>
+  </div>
+</div>
+
+<section id="valores">
+  <div class="wrap">
+    <h2>Nossos valores</h2>
+    <p class="sub">Preços claros, sem surpresa na hora de pagar.</p>
+    <div class="menu">
+      <div class="card">
+        <h3>Mãos em gel</h3>
+        <div class="item"><div class="name">Soft gel<small>Alongamento leve e natural</small></div><div class="price"><sup>R$</sup>120</div></div>
+        <div class="item"><div class="name">Banho de gel<small>Reforça e protege a unha natural</small></div><div class="price"><sup>R$</sup>80</div></div>
+        <div class="item"><div class="name">Banho de gel + esmaltação em gel<small>Fortalece e já sai com a cor</small></div><div class="price"><sup>R$</sup>100</div></div>
+        <div class="item"><div class="name">Esmaltação em gel na unha natural<small>Cor com brilho que dura</small></div><div class="price"><sup>R$</sup>70</div></div>
+      </div>
+      <div class="card">
+        <h3>Pés e tradicional</h3>
+        <div class="item"><div class="name">Unha do pé em gel<small>Acabamento perfeito e duradouro</small></div><div class="price"><sup>R$</sup>50</div></div>
+        <div class="item"><div class="name">Mão tradicional<small>Cuidado completo com esmalte comum</small></div><div class="price"><sup>R$</sup>65</div></div>
+      </div>
+    </div>
+    <p class="note">Valores podem mudar conforme o tamanho e a condição das unhas. Qualquer dúvida, é só chamar.</p>
+  </div>
+</section>
+
+<section id="cuidados">
+  <div class="wrap">
+    <h2>Como eu cuido de você</h2>
+    <p class="sub">Um atendimento tranquilo, do começo ao fim.</p>
+    <div class="care">
+      <div><h3>Material higienizado</h3><p>Alicates e lixas esterilizados e produtos de qualidade em cada atendimento.</p></div>
+      <div><h3>Respeito à sua unha</h3><p>Antes de tudo, avalio sua unha natural para escolher o que fica melhor e mais saudável.</p></div>
+      <div><h3>Seu estilo</h3><p>Do natural ao mais ousado: a gente conversa e define juntas o seu look.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="agendar">
+  <div class="wrap">
+    <h2>Vamos marcar o seu horário?</h2>
+    <p class="sub">Chame no WhatsApp e escolha o melhor dia para você.</p>
+    <a class="btn" href="https://wa.me/5541998264782?text=Oi!%20Quero%20agendar%20um%20horário" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Studio Nails · Atendimento com hora marcada<br>WhatsApp: (41) 99826-4782<br><a href="https://instagram.com/nailariellycristina" target="_blank" rel="noopener">@nailariellycristina</a></div>
+</footer>
+</body>
+</html>
